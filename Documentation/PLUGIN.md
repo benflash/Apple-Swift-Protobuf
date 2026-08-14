@@ -2,29 +2,29 @@
 
 ---
 
-The `protoc-gen-swift` program is a _plugin_ to Google's protoc
-compiler that works with protoc to translate proto files into
+The `protoc-gen-swift` program is a _plugin_ to Google's `protoc`
+compiler that works with `protoc` to translate proto files into
 Swift code.
 
 ## Getting Started
 
 If you've worked with Protocol Buffers before, adding Swift support is
 very simple: you just need to build the `protoc-gen-swift` program and
-copy it into any directory in your PATH.  The protoc program will find
-and use it automatically, allowing you to build Swift sources for your
-proto files.  You will also, of course, need to add the corresponding
+copy it into any directory in your `PATH`.  The `protoc` program finds
+and uses it automatically, allowing you to build Swift sources for your
+proto files.  You also, of course, need to add the corresponding
 Swift runtime library to your project.
 
 ### System Requirements
 
-To use Swift with Protocol buffers, you'll need:
+To use Swift with Protocol Buffers, you'll need:
 
 * A recent Swift compiler. We recommend using the latest release build
   from [Swift.org](https://swift.org) or the command-line tools included
   with the latest version of Xcode.
 
-* Google's protoc compiler.  You can get recent versions from
-  [Google's github repository](https://github.com/protocolbuffers/protobuf).
+* Google's `protoc` compiler.  You can get recent versions from
+  [Google's GitHub repository](https://github.com/protocolbuffers/protobuf).
 
 ### Build and Install
 
@@ -36,9 +36,9 @@ cd swift-protobuf
 swift build -c release
 ```
 
-This will create a binary called `protoc-gen-swift` in the
+This creates a binary called `protoc-gen-swift` in the
 `.build/release` directory.  To install, just copy this one executable
-anywhere in your PATH.
+anywhere in your `PATH`.
 
 ### Converting .proto files into Swift
 
@@ -49,10 +49,10 @@ command as usual, using the `--swift_out=<directory>` option:
 protoc --swift_out=. my.proto
 ```
 
-The `protoc` program will automatically look for `protoc-gen-swift` in your
-`PATH` and use it.
+The `protoc` program automatically looks for `protoc-gen-swift` in your
+`PATH` and uses it.
 
-Each `.proto` input file will get translated to a corresponding `.pb.swift` file
+Each `.proto` input file gets translated to a corresponding `.pb.swift` file
 in the output directory.
 
 #### How to Specify Code-Generation Options
@@ -76,16 +76,18 @@ protoc \
     --swift_out=. foo/bar/*.proto mumble/*.proto
 ```
 
-_NOTE:_ protoc 3.2.0 does not recognize `--swift_opt` if you rely on
+_NOTE:_ `protoc` 3.2.0 does not recognize `--swift_opt` if you rely on
 `protoc-gen-swift` being found on the `PATH`. To work around this, you need to
 explicitly add the argument `--plugin=[PATH-TO-protoc-gen-swift]` to the
-command line, then the `--swift_opt` argument will be understood.  If you are
-using protoc 3.2.1 or later, then this workaround is _not_ needed.
+command line, then the `--swift_opt` argument is understood.  If you are
+using `protoc` 3.2.1 or later, then this workaround is _not_ needed.
 
-##### Generation Option: `FileNaming` - Naming of Generated Sources
+##### Generation Option: FileNaming
+
+This option controls the naming of generated Swift source files.
 
 By default, the paths to the proto files are maintained on the
-generated files.  So if you pass `foo/bar/my.proto`, you will get
+generated files.  So if you pass `foo/bar/my.proto`, you get
 `foo/bar/my.pb.swift` in the output directory. The Swift plugin
 supports an option to control the generated file names, the option is
 given as part of the `--swift_opt` argument like this:
@@ -97,17 +99,17 @@ protoc --swift_opt=FileNaming=[value] --swift_out=. foo/bar/*.proto mumble/*.pro
 The possible values for `FileNaming` are:
 
 * `FullPath` (default): Like all other languages, "foo/bar/baz.proto" makes
-  "foo/bar/baz.pb.swift.
+  "foo/bar/baz.pb.swift".
 * `PathToUnderscores`: To help with things like the Swift Package
   Manager where someone might want all the files in one directory;
   "foo/bar/baz.proto" makes "foo_bar_baz.pb.swift".
 * `DropPath`: Drop the path from the input and just write all files
   into the output directory; "foo/bar/baz.proto" makes "baz.pb.swift".
 
-##### Generation Option: `Visibility` - Visibility of Generated Types
+##### Generation Option: Visibility
 
 By default, SwiftProtobuf does not specify a visibility for the
-generated types, methods, and properties.  As a result, these will end
+generated types, methods, and properties.  As a result, these end
 up with the default (`internal`) access.  You can change this with the
 `Visibility` option:
 
@@ -119,19 +121,21 @@ The possible values for `Visibility` are:
 
 * `Internal` (default): No visibility is set for the types, so they get the
   default internal visibility.
-* `Package`: The visibility on the types is set to`package` so the types
-  will be exposed across the whole Swift package they belong to.
-* `Public`: The visibility on the types is set to `public` so the types will
-  be exposed outside the module they are compiled into.
+* `Package`: The visibility on the types is set to `package` so the types
+  are exposed across the whole Swift package they belong to.
+* `Public`: The visibility on the types is set to `public` so the types are
+  exposed outside the module they are compiled into.
 
 
-##### Generation Option: `ProtoPathModuleMappings` - Swift Module names for proto paths
+##### Generation Option: ProtoPathModuleMappings
 
-By default, the code generator assumes all of the resulting Swift files will
-be put into the same module. However, since protos can reference types from
+This option specifies which Swift module each generated file belongs to, based on its proto file path.
+
+By default, the code generator assumes all of the resulting Swift files are
+put into the same module. However, since protos can reference types from
 another proto file, those generated files might end up in different modules.
 This option allows you to specify that the code generated from the proto
-files will be distributed in multiple modules. This data is used during
+files is distributed in multiple modules. This data is used during
 generation to then `import` the module and scope the types. This option
 takes the path of a file providing the mapping:
 
@@ -159,7 +163,7 @@ The `proto_file_path` values here should match the paths used in the proto file
 `import` statements.
 
 
-##### Generation Option: `ImplementationOnlyImports` - `@_implementationOnly`-annotated imports
+##### Generation Option: ImplementationOnlyImports
 
 By default, SwiftProtobuf does not annotate any imports with `@_implementationOnly`.
 However, in some scenarios, such as when distributing an `XCFramework`, imports
@@ -173,16 +177,18 @@ protoc --swift_opt=ImplementationOnlyImports=[value] --swift_out=. foo/bar/*.pro
 
 The possible values for `ImplementationOnlyImports` are:
 
-* `false` (default): The `@_implementationOnly` annotation will never be used.
+* `false` (default): The `@_implementationOnly` annotation is never used.
 * `true`: Imports of internal dependencies and any modules defined in the module
-mappings will be annotated as `@_implementationOnly`.
+mappings are annotated as `@_implementationOnly`.
 
 **Important:** Modules cannot be imported as implementation-only if they're
 exposed via public API, so even if `ImplementationOnlyImports` is set to `true`,
-this will only work if the `Visibility` is set to `internal`.
+this only works if the `Visibility` is set to `internal`.
 
 
-##### Generation Option: `UseAccessLevelOnImports` - imports preceded by a visibility modifier (`public`, `package`, `internal`)
+##### Generation Option: UseAccessLevelOnImports
+
+This option controls whether generated `import` statements are preceded by a visibility modifier (`public`, `package`, or `internal`).
 
 The default behavior depends on the Swift version the plugin is compiled with. 
 For Swift versions below 6.0 the default is `false` and the code generator does not precede any imports with a visibility modifier. 
@@ -196,13 +202,13 @@ The possible values for `UseAccessLevelOnImports` are:
 
 * `false`: Generates plain import directives without a visibility modifier.
 * `true`: Imports of internal dependencies and any modules defined in the module
-mappings will be preceded by a visibility modifier corresponding to the visibility of the generated types - see `Visibility` option. 
+mappings are preceded by a visibility modifier corresponding to the visibility of the generated types - see `Visibility` option. 
 
 **Important:** It is strongly encouraged to use `internal` imports instead of `@_implementationOnly` imports.
 Hence `UseAccessLevelOnImports` and `ImplementationOnlyImports` options exclude each other.
 
 
-##### Generation Option: `EnumGeneration` - `@nonexhaustive` annotation on generated enums
+##### Generation Option: EnumGeneration
 
 By default, SwiftProtobuf does not annotate generated enums with `@nonexhaustive`.
 This option controls whether open proto enums and oneof enums are annotated with
@@ -227,7 +233,9 @@ The possible values for `EnumGeneration` are:
   cover all known cases.
 
 
-##### Generation Option: `ExperimentalHiddenNames` - Omitting Metadata Names (Experimental)
+##### Generation Option: ExperimentalHiddenNames
+
+This option lets you omit metadata names that SwiftProtobuf normally includes to support JSON and TextFormat serialization.
 
 **IMPORTANT: This feature is experimental and subject to change or removal in future releases.**
 
@@ -242,17 +250,17 @@ protoc --swift_opt=ExperimentalHiddenNames=[values] --swift_out=. foo/bar/*.prot
 
 This option accepts a comma-delimited list of features to hide:
 
-*   `Fields`: Suppresses the runtime `_NameMap` for message fields. Serializing to JSON will fail.
+*   `Fields`: Suppresses the runtime `_NameMap` for message fields. Serializing to JSON fails.
     TextFormat serialization falls back to printing numeric field tags.
 *   `EnumValues`: Suppresses the runtime `_NameMap` for enum cases. Serializing to JSON or
     TextFormat falls back to outputting raw numeric integer values.
 *   `Types`: Sets the `protoMessageName` and `_protobuf_package` properties to empty strings.
-    Registering affected types in the `Google_Protobuf_Any` registry will safely fail.
+    Registering affected types in the `Google_Protobuf_Any` registry safely fails.
 *   `All`: A shorthand equivalent to enabling `Fields`, `EnumValues`, and `Types`.
 
 ### Building your project
 
-After copying the `.pb.swift` files into your project, you will need
+After copying the `.pb.swift` files into your project, you need
 to add the
 [SwiftProtobuf library](https://github.com/apple/swift-protobuf) to
 your project to support the generated code.  If you are using the

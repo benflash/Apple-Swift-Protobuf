@@ -7,12 +7,12 @@
 // https://github.com/apple/swift-protobuf/blob/main/LICENSE.txt
 //
 // -----------------------------------------------------------------------------
-///
-/// A 'Message Extension' is an immutable class object that describes
-/// a particular extension field, including string and number
-/// identifiers, serialization details, and the identity of the
-/// message that is being extended.
-///
+//
+// A 'Message Extension' is an immutable class object that describes
+// a particular extension field, including string and number
+// identifiers, serialization details, and the identity of the
+// message it extends.
+//
 // -----------------------------------------------------------------------------
 
 /// Type-erased MessageExtension field implementation.
@@ -24,9 +24,9 @@ public protocol AnyMessageExtension: Sendable {
     func _protobuf_newField<D: Decoder>(decoder: inout D) throws -> (any AnyExtensionField)?
 }
 
-/// A "Message Extension" relates a particular extension field to
-/// a particular message.  The generic constraints allow
-/// compile-time compatibility checks.
+/// An association between a particular extension field and a particular message.
+///
+/// The generic constraints allow compile-time compatibility checks.
 public final class MessageExtension<FieldType: ExtensionField, MessageType: Message>: AnyMessageExtension {
     public let fieldNumber: Int
     public let fieldName: String
